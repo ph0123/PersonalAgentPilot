@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:   # the end-to-end smoke test runs only when started by hand
+  workflow_dispatch:   # "Run workflow" button: run everything again by hand
 
 permissions:
   contents: read
@@ -38,7 +38,8 @@ jobs:
 
   e2e-smoke:
     # The real thing: compose up with the tiny model, then one real chat question.
-    if: github.event_name == 'workflow_dispatch'
+    # Runs on every push and pull request, after the unit tests passed (about 15 minutes).
+    needs: lint-test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
