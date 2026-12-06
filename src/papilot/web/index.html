@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PersonalAgentPilot</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <!-- ---------- login ---------- -->
+  <main id="login-view" class="card" hidden>
+    <h1>PersonalAgentPilot</h1>
+    <p class="muted">Sign in to ask questions about the indexed documents.</p>
+    <form id="login-form" autocomplete="on">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button id="login-button" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <!-- ---------- chat ---------- -->
+  <div id="chat-view" class="chat" hidden>
+    <header>
+      <strong>PersonalAgentPilot</strong>
+      <nav class="tabs" aria-label="Sections">
+        <button id="chat-button" type="button" class="tab" data-tab="chat">Chat</button>
+        <button id="files-button" type="button" class="tab" data-tab="files">My files</button>
+        <button id="users-button" type="button" class="tab" data-tab="users" hidden>Users</button>
+      </nav>
+      <span class="spacer"></span>
+      <span id="who" class="muted"></span>
+      <button id="logout-button" type="button" class="quiet">Sign out</button>
+    </header>
+
+    <!-- tab: chat -->
+    <div id="chat-tab" class="view">
+      <section id="messages" aria-live="polite">
+        <p id="empty" class="muted center">Ask a question, for example:<br>
+          <em>What are the three QoS levels in MQTT?</em></p>
+      </section>
+
+      <form id="ask-form">
+        <button id="attach-button" type="button" class="quiet icon" title="Add files to My files"
+                aria-label="Add files">&#128206;</button>
+        <select id="model" title="Model that answers" aria-label="Model"></select>
+        <textarea id="question" rows="1" maxlength="4000" placeholder="Type your question…"
+                  aria-label="Your question" required></textarea>
+        <button id="ask-button" type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- tab: my files (every user) -->
+    <section id="files-panel" class="view page" hidden>
+      <h2>My files</h2>
+      <p class="muted small">Only you can see and search these. Documents (PDF, Word, text, HTML) are
+        searched when you ask; images are stored but cannot be read by the model.</p>
+      <p><button id="add-files-button" type="button">Add files…</button>
+        <span id="files-message" class="small muted" role="status"></span></p>
+      <ul id="files-list" class="rows"></ul>
+      <p id="files-empty" class="muted small" hidden>No files yet.</p>
+    </section>
+
+    <!-- tab: users (admin only - the server enforces it; hiding the tab is only cosmetic) -->
+    <section id="users-panel" class="view page" hidden>
+      <h2>Users</h2>
+      <p class="muted small">An <b>admin</b> manages users, API keys and shared documents.
+        A <b>user</b> can chat and keep their own files - nothing else.</p>
+      <form id="user-form" class="inline">
+        <input id="new-username" placeholder="username" aria-label="New username" required
+               pattern="[A-Za-z0-9_.\-]{1,64}" autocomplete="off">
+        <input id="new-password" type="password" placeholder="password (min 8)" minlength="8"
+               aria-label="New password" required autocomplete="new-password">
+        <select id="new-role" aria-label="Role">
+          <option value="user">user - chat only</option>
+          <option value="admin">admin - manages users</option>
+        </select>
+        <button type="submit">Add user</button>
+      </form>
+      <p id="users-message" class="small" role="status"></p>
+      <ul id="users-list" class="rows"></ul>
+    </section>
+
+    <input id="file-input" type="file" multiple hidden
+           accept=".pdf,.docx,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.gif,.webp,.bmp">
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.git
+.venv
+.env
+.pytest_cache
+.ruff_cache
+**/__pycache__
+docs
+storage
+models
+results
+data/loghub
+data/domains/*/raw
+data/domains/*/private
+data/domains/*/manifest.json
+.pytest_tmp
+
+# personal folders: files users uploaded in the chat - never leave this machine
+data/domains/user_*/

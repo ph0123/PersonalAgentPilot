@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# SECOND domain pack. Its job is to prove that the multi-domain design is real
+# (two packs, two Chroma collections, citations that say which domain they came
+# from) and to cover the energy / industrial-maintenance domain.
+#
+#   python scripts/collect.py --domain industrial
+#   python scripts/ingest.py  --domain industrial
+# ---------------------------------------------------------------------------
+name: industrial
+description: Industrial operations and maintenance - predictive maintenance, condition monitoring, wind turbines, prognostics data.
+
+sources:
+  # 320-page public-domain handbook: reactive vs preventive vs predictive
+  # maintenance, vibration analysis, thermography, O&M metrics. Exercises the
+  # PDF path of the ingest pipeline (page numbers, header/footer removal).
+  - name: doe_om_guide
+    type: pdf
+    license: "U.S. Department of Energy (FEMP) - public domain (work of the U.S. government)"
+    urls:
+      - https://www.energy.gov/sites/default/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf
+
+  - name: doe_wind
+    type: html
+    license: "U.S. Department of Energy / National Laboratory of the Rockies - public domain"
+    urls:
+      - https://www.energy.gov/eere/wind/how-do-wind-turbines-work
+      - https://www.nlr.gov/wind/research
+      - https://www.nlr.gov/wind/technologies
+      - https://www.nlr.gov/wind/facilities-dynamometer
+
+  - name: nasa_prognostics
+    type: html
+    license: "NASA - public domain"
+    urls:
+      - https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
+
+  # Optional: needs COLLECT_CONTACT in .env (see protocols/sources.yaml).
+  - name: wiki_industrial
+    type: wiki_api
+    license: CC-BY-SA-4.0
+    titles:
+      - Predictive maintenance
+      - Condition monitoring
+      - Prognostics
+      - Reliability engineering
+      - Failure mode and effects analysis
+      - Wind turbine
+      - SCADA
+      - Mean time between failures
+
+  # Drop your own PDFs / notes here by hand (gitignored).
+  - name: manual_drop
+    type: local
+    path: raw/manual
+    license: "as supplied by the user"

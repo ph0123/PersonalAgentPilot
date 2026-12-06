@@ -1,0 +1,12 @@
+# Tiny pack used only by the end-to-end smoke test (two short RFCs, ~70 chunks),
+# so CI can exercise collect -> ingest -> chat in about a minute.
+name: smoke
+description: Two short RFCs for the end-to-end smoke test.
+
+sources:
+  - name: ietf_rfcs
+    type: txt
+    license: "IETF Trust - reproduction and derivative works permitted (RFC 5378)"
+    urls:
+      - https://www.rfc-editor.org/rfc/rfc3262.txt   # PRACK
+      - https://www.rfc-editor.org/rfc/rfc7617.txt   # HTTP Basic auth

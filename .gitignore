@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+build/
+dist/
+
+# --- secrets / local config ---
+.env
+
+# --- derived data: everything here is rebuilt by scripts ---
+storage/
+models/
+data/domains/*/raw/
+data/loghub/
+tests/e2e_data/domains/*/raw/
+tests/e2e_data/domains/*/manifest.json
+
+# --- private overlay: NEVER leaves this machine (plan section 3.4) ---
+data/domains/*/private/
+
+# --- personal working notes, plan and step-by-step guides (not published) ---
+docs/
+
+# --- editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# --- local certificates fetched for tests ---
+*.pem
+
+# personal folders: files users uploaded in the chat - never leave this machine
+data/domains/user_*/
+
+
+# --- the owner's working material: kept on this machine, not published ---
+# (the public repository is what a user needs to RUN the product; notes, plans,
+#  evaluation runs and personal document packs stay private)
+TODO.md
+results/
+data/domains/mydocs/
+data/domains/*/manifest.json

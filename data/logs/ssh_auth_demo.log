@@ -1,0 +1,43 @@
+Dec  4 08:12:01 gw01 sshd[21001]: Connection from 10.20.3.44 port 51422 on 10.20.3.10 port 22
+Dec  4 08:12:01 gw01 sshd[21001]: Accepted publickey for deploy from 10.20.3.44 port 51422 ssh2: RSA SHA256:7Yb0
+Dec  4 08:12:01 gw01 sshd[21001]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Dec  4 08:14:22 gw01 sshd[21001]: Received disconnect from 10.20.3.44 port 51422:11: disconnected by user
+Dec  4 08:14:22 gw01 sshd[21001]: pam_unix(sshd:session): session closed for user deploy
+Dec  4 08:31:10 gw01 sshd[21044]: Connection from 10.20.3.61 port 44120 on 10.20.3.10 port 22
+Dec  4 08:31:11 gw01 sshd[21044]: Accepted publickey for ops from 10.20.3.61 port 44120 ssh2: ED25519 SHA256:aQ12
+Dec  4 08:31:11 gw01 sshd[21044]: pam_unix(sshd:session): session opened for user ops by (uid=0)
+Dec  4 08:48:59 gw01 sshd[21044]: Received disconnect from 10.20.3.61 port 44120:11: disconnected by user
+Dec  4 08:48:59 gw01 sshd[21044]: pam_unix(sshd:session): session closed for user ops
+Dec  4 09:02:14 gw01 sshd[21090]: Connection from 10.20.3.44 port 51550 on 10.20.3.10 port 22
+Dec  4 09:02:14 gw01 sshd[21090]: Accepted publickey for deploy from 10.20.3.44 port 51550 ssh2: RSA SHA256:7Yb0
+Dec  4 09:02:14 gw01 sshd[21090]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Dec  4 09:09:40 gw01 sshd[21090]: Received disconnect from 10.20.3.44 port 51550:11: disconnected by user
+Dec  4 09:09:40 gw01 sshd[21090]: pam_unix(sshd:session): session closed for user deploy
+Dec  4 09:41:02 gw01 sshd[21150]: Connection from 10.20.3.61 port 44290 on 10.20.3.10 port 22
+Dec  4 09:41:03 gw01 sshd[21150]: Accepted publickey for ops from 10.20.3.61 port 44290 ssh2: ED25519 SHA256:aQ12
+Dec  4 09:41:03 gw01 sshd[21150]: pam_unix(sshd:session): session opened for user ops by (uid=0)
+Dec  4 09:55:18 gw01 sshd[21150]: Received disconnect from 10.20.3.61 port 44290:11: disconnected by user
+Dec  4 09:55:18 gw01 sshd[21150]: pam_unix(sshd:session): session closed for user ops
+Dec  4 10:07:33 gw01 sshd[21212]: Connection from 203.0.113.77 port 39112 on 10.20.3.10 port 22
+Dec  4 10:07:33 gw01 sshd[21212]: reverse mapping checking getaddrinfo for 77.113.0.203.static.example [203.0.113.77] failed - POSSIBLE BREAK-IN ATTEMPT!
+Dec  4 10:07:34 gw01 sshd[21212]: Invalid user admin from 203.0.113.77 port 39112
+Dec  4 10:07:34 gw01 sshd[21212]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.77
+Dec  4 10:07:36 gw01 sshd[21212]: Failed password for invalid user admin from 203.0.113.77 port 39112 ssh2
+Dec  4 10:07:38 gw01 sshd[21212]: Failed password for invalid user admin from 203.0.113.77 port 39112 ssh2
+Dec  4 10:07:41 gw01 sshd[21212]: Failed password for invalid user admin from 203.0.113.77 port 39112 ssh2
+Dec  4 10:07:41 gw01 sshd[21212]: error: maximum authentication attempts exceeded for invalid user admin from 203.0.113.77 port 39112 ssh2 [preauth]
+Dec  4 10:07:41 gw01 sshd[21212]: Disconnecting invalid user admin 203.0.113.77 port 39112: Too many authentication failures [preauth]
+Dec  4 10:08:02 gw01 sshd[21219]: Connection from 203.0.113.77 port 39188 on 10.20.3.10 port 22
+Dec  4 10:08:03 gw01 sshd[21219]: Invalid user root from 203.0.113.77 port 39188
+Dec  4 10:08:05 gw01 sshd[21219]: Failed password for invalid user root from 203.0.113.77 port 39188 ssh2
+Dec  4 10:08:07 gw01 sshd[21219]: fatal: Read from socket failed: Connection reset by peer [preauth]
+Dec  4 10:12:44 gw01 sshd[21240]: Connection from 10.20.3.44 port 51702 on 10.20.3.10 port 22
+Dec  4 10:12:44 gw01 sshd[21240]: Accepted publickey for deploy from 10.20.3.44 port 51702 ssh2: RSA SHA256:7Yb0
+Dec  4 10:12:44 gw01 sshd[21240]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Dec  4 10:26:11 gw01 sshd[21240]: Received disconnect from 10.20.3.44 port 51702:11: disconnected by user
+Dec  4 10:26:11 gw01 sshd[21240]: pam_unix(sshd:session): session closed for user deploy
+Dec  4 10:44:52 gw01 sshd[21301]: Connection from 10.20.3.61 port 44502 on 10.20.3.10 port 22
+Dec  4 10:44:53 gw01 sshd[21301]: Accepted publickey for ops from 10.20.3.61 port 44502 ssh2: ED25519 SHA256:aQ12
+Dec  4 10:44:53 gw01 sshd[21301]: pam_unix(sshd:session): session opened for user ops by (uid=0)
+Dec  4 11:01:27 gw01 sshd[21301]: Received disconnect from 10.20.3.61 port 44502:11: disconnected by user
+Dec  4 11:01:27 gw01 sshd[21301]: pam_unix(sshd:session): session closed for user ops

@@ -1,0 +1,67 @@
+# Ship mode:  docker compose up -d   ->  UI https://<host>:8501, API https://<host>:8000
+#
+# HTTPS with a certificate the papilot container creates on first start (volume
+# `certs`). To reach it from another machine, put this host's name or address
+# in TLS_HOSTS. Only 8000 and 8501 are published; Ollama stays on the internal
+# network and is never reachable from outside.
+#
+# First start downloads the model (~1 GB) and indexes the `protocols` pack
+# (several minutes on CPU): follow it with  docker compose logs -f papilot
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "10m"
+    restart: unless-stopped
+    # no `ports:` on purpose
+
+  papilot:
+    # Built on this machine from the Dockerfile - nothing is downloaded from a registry.
+    image: personalagentpilot:local
+    build: .
+    pull_policy: build
+    depends_on:
+      - ollama
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      GEN_MODEL: ${GEN_MODEL:-qwen2.5:1.5b}
+      EXTRA_MODELS: ${EXTRA_MODELS:-}   # more models to choose from; pulled on start
+      AUTO_INGEST: ${AUTO_INGEST:-protocols}
+      DATA_DIR: ${DATA_DIR:-data}
+      JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      COLLECT_CONTACT: ${COLLECT_CONTACT:-}
+      TLS_HOSTS: ${TLS_HOSTS:-}
+    volumes:
+      - storage:/app/storage
+      - certs:/app/storage/certs
+      - packs:/app/data/domains
+    restart: unless-stopped
+
+  ui:
+    image: personalagentpilot:local   # the same image, built once by the `papilot` service
+    pull_policy: never
+    depends_on:
+      - papilot
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: https://papilot:8000
+    volumes:
+      - certs:/app/storage/certs:ro   # the certificate only - not the auth database
+    command: ["python", "scripts/run_ui.py", "--host", "0.0.0.0", "--wait", "600"]
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+volumes:
+  ollama:   # model weights
+  storage:  # Chroma index, BM25 corpus, auth database
+  certs:    # local HTTPS certificate (ca.pem, cert.pem, key.pem)
+  packs:    # domain packs incl. downloaded raw files
